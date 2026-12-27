@@ -77,6 +77,7 @@
   /* Booking */
   .gvh .cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; background: var(--pink-soft); border-radius: 12px; padding: 16px 20px; margin-bottom: 22px; }
   .gvh .cta strong { font-size: 18px; }
+  .gvh .cta-hero strong { font-size: 30px; line-height: 1.25; }
   .gvh .cem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
   .gvh .cem { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
   .gvh .cem img, .gvh .cem .cem-ph { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; background: var(--pink-soft); }
@@ -108,7 +109,7 @@
   .gvh .cols-3 .card h3 { text-transform: none; font-size: 17px; }
   .gvh .stat-band { margin: 0 0 26px; }
   .gvh .section-h { font-size: 20px; font-weight: 900; text-transform: none; margin: 26px 0 12px; }
-  .gvh .steps { margin-top: 0; grid-template-columns: repeat(5, 1fr); }
+  .gvh .steps { margin-top: 0; grid-template-columns: repeat(3, 1fr); }
   .gvh .brand { text-transform: none; }
   .gvh .support { margin: 0 0 26px; padding-left: 20px; font-size: 15px; }
   .gvh .support li { margin-bottom: 8px; }
@@ -132,21 +133,21 @@
   /* Theme: coral bars, charcoal buttons, Lato, lowercase headings */
   @import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap');
   .gvh { font-family: 'Lato', Arial, sans-serif; color: #333; }
-  .gvh h1 { font-weight: 900; text-transform: lowercase; color: #333; font-size: 38px; }
+  .gvh h1 { font-weight: 900; text-transform: none; color: #333; font-size: 38px; }
   .gvh h1 span { color: var(--pink); }
-  .gvh h2 { display: block; background: var(--pink); color: #fff; font-weight: 900; text-transform: lowercase; font-size: 28px; padding: 14px 22px; margin: 0 0 20px; border-radius: 4px; }
+  .gvh h2 { display: block; background: var(--pink); color: #fff; font-weight: 900; text-transform: none; font-size: 28px; padding: 14px 22px; margin: 0 0 20px; border-radius: 4px; }
   .gvh h2 span { color: #fff; }
   .gvh h2::after { content: '.'; }
-  .gvh h3 { font-weight: 700; color: #333; text-transform: lowercase; }
+  .gvh h3 { font-weight: 700; color: #333; text-transform: none; }
   .gvh .intro { color: #444; font-weight: 400; }
   .gvh .note { color: #555; }
   .gvh .kicker { background: var(--pink); color: #fff; text-transform: lowercase; font-weight: 700; }
   .gvh-pagenum { color: var(--pink); opacity: 1; font-weight: 700; }
   .gvh-page { background: #fff; box-shadow: 0 2px 14px rgba(0,0,0,.06); }
   .gvh-nav { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
-  .gvh-nav a { font-weight: 700; color: #333; text-transform: lowercase; border-color: #333; }
+  .gvh-nav a { font-weight: 700; color: #333; text-transform: none; border-color: #333; }
   .gvh-nav a:hover, .gvh-nav a.active { background: var(--pink); border-color: var(--pink); color: #fff; }
-  .gvh .btn { background: #333; color: #fff !important; font-weight: 700; text-transform: lowercase; letter-spacing: .02em; border-radius: 4px; }
+  .gvh .btn { background: #333; color: #fff !important; font-weight: 700; text-transform: none; letter-spacing: .02em; border-radius: 4px; }
   .gvh .btn:hover { background: var(--pink); }
   .gvh .btn.ghost { background: transparent; color: #333 !important; border: 2px solid #333; }
   .gvh .btn.ghost:hover { background: var(--pink); border-color: var(--pink); color: #fff !important; }
@@ -156,10 +157,18 @@
   .gvh .opp .tag { background: var(--pink-soft); color: #333; }
   .gvh .sdg label { border-color: var(--pink); color: #333; }
   .gvh .sdg label.on { background: var(--pink); color: #fff; }
+  .gvh .sdg label.logo { border: 2px solid transparent; border-radius: 8px; padding: 4px; }
+  .gvh .sdg label.logo.on { background: #FFF1EC; border-color: var(--pink); }
+  .gvh .sdg label.logo img { display: block; height: 44px; width: auto; }
+  .gvh .sdg label.logo input { display: none; }
   .gvh .cta { background: var(--pink); color: #fff; }
   .gvh .cta strong { color: #fff; }
   .gvh .cta .btn { background: #fff; color: #333 !important; }
   .gvh .cta .btn:hover { background: #333; color: #fff !important; }
+  .gvh .cta .btn.ghost { background: #fff; border: 2px solid #333; color: #333 !important; }
+  .gvh .cta .btn.ghost:hover { background: var(--pink); color: #fff !important; }
+  .gvh .cta .btn.dark { background: #333; color: #fff !important; }
+  .gvh .cta .btn.dark:hover { background: #fff; color: #333 !important; }
   .gvh .quote { border-left-color: var(--pink); }
   .gvh .cem, .gvh .opp { border-color: var(--line); }
   .gvh .slot-btn { border-color: var(--pink); color: #333; }
@@ -174,24 +183,22 @@
 <div class="gvh" id="gvh">
 
   <nav class="gvh-nav" aria-label="Hub pages">
-    <a href="#page-intro" class="active">1 · Introduction</a>
-    <a href="#page-opportunities">2 · Opportunities</a>
-    <a href="#page-testimonials">3 · EP Testimonials</a>
-    <a href="#page-booking">4 · Induction Booking</a>
+    <a href="#page-intro" class="active">Introduction</a>
+    <a href="#page-opportunities">Opportunities</a>
+    <a href="#page-testimonials">EP Testimonials</a>
+    <a href="#page-booking">Induction Booking</a>
   </nav>
 
   <!-- PAGE 1: GV INTRODUCTION -->
   <section class="gvh-page" id="page-intro">
-    <div class="gvh-pagenum">Page 1 of 4</div>
 
     <div class="hero">
       <div class="hero-text">
-        <span class="kicker"><span class="brand">AIESEC in UB</span> · Global Volunteer</span>
-        <h1>Volunteer abroad <span>with <span class="brand">AIESEC in UB</span></span></h1>
+        <h1>Volunteer Abroad <span>with <span class="brand">AIESEC in UB</span></span></h1>
         <p class="intro">Develop your leadership through a volunteering project that contributes to the Sustainable Development Goals.</p>
         <div class="hero-btns">
-          <a class="btn" href="#page-booking">Become a volunteer</a>
-          <a class="btn ghost" href="#page-opportunities">Learn more</a>
+          <a class="btn" href="#page-booking">Become a Volunteer</a>
+          <a class="btn ghost" href="#page-opportunities">Learn More</a>
         </div>
       </div>
       <div class="hero-img">
@@ -220,40 +227,38 @@
       <a class="btn" href="#page-testimonials">Hear from them →</a>
     </div>
 
-    <h3 class="section-h">How it works</h3>
+    <h3 class="section-h">How It Works</h3>
     <div class="steps">
-      <div class="step"><b>1. Book an Induction</b>Pick a CEM and a time to learn more about GV.</div>
-      <div class="step"><b>2. Sign Up</b>Fill in the LEAD profile form and upload your CV.</div>
-      <div class="step"><b>3. Project Matching</b>We match your profile with a project that fits.</div>
-      <div class="step"><b>4. Selection Process</b>Interview with the host LC and complete the selection steps.</div>
-      <div class="step"><b>5. Prepare to Go</b>Get your documents, insurance and departure ready.</div>
+      <div class="step"><b>1. Book an Induction</b>Fill in the Google Form and learn more about Global Volunteer.</div>
+      <div class="step"><b>2. Sign Up</b>Create an EXPA account to seek and apply for our opportunities.</div>
+      <div class="step"><b>3. Project Matching</b>AIESEC in UB will help match you with the project that suits you.</div>
+      <div class="step"><b>4. Selection Process</b>AIESEC in UB will help you with the interview simulation and complete the next steps.</div>
+      <div class="step"><b>5. Prepare to Go</b>AIESEC in UB will help get your documents, insurance, and departure ready.</div>
+      <div class="step"><b>6. Deliver Your Impact</b>Make an impact abroad while AIESEC in UB checks on your condition, keeps everything on track, and makes sure you feel comfortable.</div>
     </div>
 
     <h3 class="section-h">Why volunteer with <span class="brand">AIESEC in UB</span>?</h3>
     <ul class="support">
-      <li><strong>Get a space to understand GV better</strong> through the induction.</li>
-      <li><strong>Get support before your interview</strong>: project matching, CV review and interview simulation.</li>
-      <li><strong>Get support after you're accepted</strong>: insurance arrangements, document, personal, and growth preparation before you leave, guidance while you're in the destination country, weekly check-ins, and help tracking whether you've achieved your goals.</li>
-      <li><strong>Get an international-based certificate.</strong></li>
+      <li><strong>We serve the best service for our EPs.</strong> We always strive to give the best we can, from the first step until the day you come home.</li>
+      <li><strong>Get an international-based certificate.</strong> Gain something meaningful to add to your personal and professional journey.</li>
       <li><strong>Get potential academic recognition</strong> for KKN through the GV x KKN Program (for 4th semester and above only).</li>
     </ul>
 
     <div class="cta closing">
-      <strong>Ready to volunteer abroad?</strong>
+      <strong>Ready to Volunteer Abroad?</strong>
       <div class="hero-btns">
-        <a class="btn" href="#page-opportunities">Explore opportunities</a>
-        <a class="btn ghost" href="#page-booking">Book an induction</a>
+        <a class="btn" href="#page-opportunities">Explore Opportunities</a>
+        <a class="btn ghost" href="#page-booking">Book an Induction</a>
       </div>
     </div>
 
-    <div class="next"><a class="btn" href="#page-opportunities">Next: Opportunities →</a></div>
+    <div class="next"><a class="btn" href="#page-opportunities">Opportunities →</a></div>
   </section>
 
   <!-- PAGE 2: OPPORTUNITY SHOWCASE -->
   <section class="gvh-page" id="page-opportunities">
-    <div class="gvh-pagenum">Page 2 of 4</div>
-    <h2>Find your <span>GV programme</span></h2>
-    <p class="intro">Programmes shared by selected Host LCs. Narrow the list to what fits your budget, schedule and interests.</p>
+    <h2>Find Your <span>GV Opportunities</span></h2>
+    <p class="intro">Explore our recommended opportunities and find the one that feels right for you. Use the filters to discover opportunities that fit your schedule, budget, and interests, and take one step closer to your global volunteering journey!</p>
 
     <div class="filters">
       <div class="field">
@@ -298,28 +303,27 @@
           <option value="country">Country A–Z</option>
         </select>
       </div>
-      <button type="button" class="btn ghost" id="gvh-reset">Reset filters</button>
+      <button type="button" class="btn ghost" id="gvh-reset">Reset Filters</button>
     </div>
 
     <div class="count" id="gvh-count"></div>
     <div class="opps" id="gvh-opps"></div>
-    <div class="empty" id="gvh-empty">No programmes match these filters yet. Try widening your search, or <a href="#page-booking">book an induction</a> to ask a CEM member.</div>
-    <p class="note">Fees are estimates. Final costs and eligibility are set by each Host LC and may change. Confirm the latest details in the booklet before applying.</p>
+    <div class="empty" id="gvh-empty">No programmes match these filters yet. Try widening your search, or <a href="#page-booking">Book an Induction</a> to ask a CEM member.</div>
+    <p class="note">Final costs and eligibility are set by each Host LC and may change. Confirm the latest details in the booklet before applying.</p>
     <div class="cta explore-more">
       <strong>Want to explore more opportunities?</strong>
       <a class="btn" href="https://aiesec.org/global-volunteer" target="_blank" rel="noopener">Explore more on <span class="brand">AIESEC.org</span> →</a>
     </div>
-    <div class="next"><a class="btn" href="#page-testimonials">Next: EP Testimonials →</a></div>
+    <div class="next"><a class="btn" href="#page-testimonials">EP Testimonials →</a></div>
   </section>
 
   <!-- PAGE 3: EP TESTIMONIALS -->
   <section class="gvh-page" id="page-testimonials">
-    <div class="gvh-pagenum">Page 3 of 4</div>
-    <h2>Hear from <span>EPs</span></h2>
-    <p class="intro">Real experiences from past participants: what they did, what surprised them, and what they would tell you before you go.</p>
+    <h2>Hear From <span>EPs</span></h2>
+    <p class="intro">Through the voices of our past EPs, discover the moments that challenged them, the people who made their journey meaningful, and the lessons they carry home. If you’re wondering what your own journey abroad could look like, their stories might be just the inspiration you need!</p>
     <div class="map-stat">
       <div class="big" id="gvh-ep-count">0+</div>
-      <div>EPs we have sent in the last 3 years, around the world</div>
+      <div>EPs we have sent around the world in the last 3 years</div>
     </div>
     <div class="map-wrap" id="gvh-map">
       <div class="map-label" id="gvh-map-label">Malang, East Java</div>
@@ -327,20 +331,21 @@
     </div>
     <div class="map-chips" id="gvh-map-chips"></div>
     <div class="quotes" id="gvh-quotes"></div>
-    <div class="next"><a class="btn" href="#page-booking">Next: Induction Booking →</a></div>
+    <div class="next"><a class="btn" href="#page-booking">Induction Booking →</a></div>
   </section>
 
   <!-- PAGE 4: INDUCTION BOOKING -->
   <section class="gvh-page" id="page-booking">
-    <div class="gvh-pagenum">Page 4 of 4</div>
-    <h2>Tell us about <span>you</span>, then book your induction</h2>
-    <p class="intro">Meet the four CEM members, pick a time that works for you, and fill in the LEAD form. Your CV goes in the same form so your CEM can review it before induction.</p>
-    <div class="cta">
-      <strong>Want to learn more? Book an induction NOW!</strong>
-      <a class="btn" href="#gvh-cems">See available CEMs ↓</a>
+    <div class="cta cta-hero">
+      <strong>Want to Learn More? Book an Induction NOW!</strong>
+      <div class="hero-btns">
+        <a class="btn ghost" href="#gvh-cems">See Availability</a>
+        <a class="btn dark" id="gvh-book-now" href="#" target="_blank" rel="noopener">Book NOW!</a>
+      </div>
     </div>
+    <p class="intro">Let’s take the next step together! Choose a schedule that works best for you and tell us a little about yourself through the Google Form. We look forward to meeting you 💙</p>
     <div class="cem-grid" id="gvh-cems"></div>
-    <p class="note">Pick a CEM, then click a time. It opens the LEAD form, where you tell us your details, choose your CEM and time, and upload your CV so CEM can review it before the induction.</p>
+    <p class="note">Pick a schedule, tell us more about you, and upload your CV so our team can know you better before the induction.</p>
   </section>
 
 </div>
@@ -363,24 +368,24 @@
 
   // Built-in fallback: GV portfolio projects. duration = 4, 6 or 8 weeks. start = YYYY-MM-DD. sdgs = goal numbers. project = project fee (IDR).
   var OPPORTUNITIES = [
-    { title: 'Heartbeat', country: 'Thailand', duration: 6, project: 1800000, start: '2027-01-12', sdgs: ['3'], target: 'SDG Target 3.4', description: 'Promotes healthy lifestyles by raising awareness about non-communicable diseases and mental health.', booklet: '#' },
-    { title: 'Fingerprint', country: 'Vietnam', duration: 4, project: 1200000, start: '2027-01-19', sdgs: ['4'], target: 'SDG Target 4.4', description: 'Equips individuals of all ages with digital and creative skills through artistic production.', booklet: '#' },
-    { title: 'Global Classroom', country: 'Philippines', duration: 8, project: 2400000, start: '2027-02-02', sdgs: ['4'], target: 'SDG Target 4.6', description: 'Enhances literacy and global citizenship by integrating SDG themes into school subjects.', booklet: '#' },
-    { title: 'Discover', country: 'Nepal', duration: 6, project: 1500000, start: '2027-02-09', sdgs: ['4'], target: 'SDG Target 4.7', description: 'Prepares youth for the future through critical thinking, emotional intelligence, and sustainable practices.', booklet: '#' },
-    { title: 'Happy Bus', country: 'Malaysia', duration: 4, project: 2900000, start: '2027-02-16', sdgs: ['4'], target: 'SDG Target 4.7', description: 'Provides interactive learning spaces and quality education for children in small towns and villages.', booklet: '#' },
-    { title: 'Youth 4 Impact', country: 'Morocco', duration: 8, project: 3000000, start: '2027-03-02', sdgs: ['4'], target: 'SDG Target 4.7', description: 'Empowers youth to take ownership of the SDGs and develop projects for social change.', booklet: '#' },
-    { title: 'Raise Your Voice', country: 'Ghana', duration: 6, project: 2200000, start: '2027-03-09', sdgs: ['5'], target: 'SDG Target 5.1', description: 'Builds awareness about gender equality and supports women’s participation in social life.', booklet: '#' },
-    { title: 'Skill Up!', country: 'Turkey', duration: 8, project: 3500000, start: '2027-03-16', sdgs: ['8'], target: 'SDG Target 8.6', description: 'Increases youth employability through career guidance, technical training, and soft skills development.', booklet: '#' },
-    { title: 'On The Map', country: 'Peru', duration: 4, project: 2000000, start: '2027-04-06', sdgs: ['8'], target: 'SDG Target 8.9', description: 'Boosts local economies by digitalizing small businesses and promoting sustainable tourism.', booklet: '#' },
-    { title: 'Equify', country: 'Brazil', duration: 6, project: 2600000, start: '2027-04-13', sdgs: ['10'], target: 'SDG Target 10.2', description: 'Fights discrimination and promotes equal social and economic inclusion for everyone.', booklet: '#' },
-    { title: 'Eco City', country: 'Poland', duration: 8, project: 4800000, start: '2027-05-04', sdgs: ['12'], target: 'SDG Target 12.8', description: 'Creates community awareness about sustainable urban living and eco-friendly habits.', booklet: '#' },
-    { title: 'Eat 4 Change', country: 'Germany', duration: 4, project: 4100000, start: '2027-05-11', sdgs: ['12'], target: 'SDG Target 12.8', description: 'Encourages conscious consumption by highlighting the environmental impact of our diets.', booklet: '#' },
-    { title: 'Green Leaders', country: 'Kenya', duration: 6, project: 1900000, start: '2027-06-01', sdgs: ['13'], target: 'SDG Target 13.3', description: 'Educates communities on climate change and develops concrete action plans to protect the environment.', booklet: '#' },
-    { title: 'Aquatica', country: 'Mexico', duration: 8, project: 3600000, start: '2027-06-15', sdgs: ['14'], target: 'SDG Target 14.1', description: 'Conducts hands-on activities to protect marine wildlife and ensure coastal sustainability.', booklet: '#' },
-    { title: 'Explorer', country: 'South Korea', duration: 6, project: 7500000, start: '2027-07-06', sdgs: ['15'], target: 'SDG Target 15.1', description: 'Develops ecological knowledge and intercultural skills needed to live in harmony with nature.', booklet: '#' },
-    { title: 'Rooted', country: 'Sri Lanka', duration: 4, project: 1600000, start: '2027-07-13', sdgs: ['15'], target: 'SDG Target 15.5', description: 'Strengthens community capacity to prevent habitat loss and protect local wildlife.', booklet: '#' },
-    { title: 'Myself, My World', country: 'Japan', duration: 6, project: 7400000, start: '2027-08-03', sdgs: ['17'], target: 'SDG Target 17.16', description: 'Strengthens partnerships for SDG implementation through collaborative community events.', booklet: '#' },
-    { title: 'Scale Up!', country: 'Egypt', duration: 8, project: 3300000, start: '2027-08-17', sdgs: ['17'], target: 'SDG Target 17.17', description: 'Builds the capacity of local NGOs to maximize their social impact within their communities.', booklet: '#' }
+    { title: 'Heartbeat', country: 'Thailand', duration: 6, project: 1800000, start: '2027-01-12', end: '2027-02-22', sdgs: ['3'], target: '3.4 · Reduce non-communicable diseases and promote mental health', description: 'Promotes healthy lifestyles by raising awareness about non-communicable diseases and mental health.', booklet: '#' },
+    { title: 'Fingerprint', country: 'Vietnam', duration: 4, project: 1200000, start: '2027-01-19', end: '2027-02-15', sdgs: ['4'], target: '4.4 · Relevant skills for employment', description: 'Equips individuals of all ages with digital and creative skills through artistic production.', booklet: '#' },
+    { title: 'Global Classroom', country: 'Philippines', duration: 8, project: 2400000, start: '2027-02-02', end: '2027-03-29', sdgs: ['4'], target: '4.6 · Universal literacy and numeracy', description: 'Enhances literacy and global citizenship by integrating SDG themes into school subjects.', booklet: '#' },
+    { title: 'Discover', country: 'Nepal', duration: 6, project: 1500000, start: '2027-02-09', end: '2027-03-22', sdgs: ['4'], target: '4.7 · Education for sustainable development and global citizenship', description: 'Prepares youth for the future through critical thinking, emotional intelligence, and sustainable practices.', booklet: '#' },
+    { title: 'Happy Bus', country: 'Malaysia', duration: 4, project: 2900000, start: '2027-02-16', end: '2027-03-15', sdgs: ['4'], target: '4.7 · Education for sustainable development and global citizenship', description: 'Provides interactive learning spaces and quality education for children in small towns and villages.', booklet: '#' },
+    { title: 'Youth 4 Impact', country: 'Morocco', duration: 8, project: 3000000, start: '2027-03-02', end: '2027-04-26', sdgs: ['4'], target: '4.7 · Education for sustainable development and global citizenship', description: 'Empowers youth to take ownership of the SDGs and develop projects for social change.', booklet: '#' },
+    { title: 'Raise Your Voice', country: 'Ghana', duration: 6, project: 2200000, start: '2027-03-09', end: '2027-04-19', sdgs: ['5'], target: '5.1 · End discrimination against women and girls', description: 'Builds awareness about gender equality and supports women’s participation in social life.', booklet: '#' },
+    { title: 'Skill Up!', country: 'Turkey', duration: 8, project: 3500000, start: '2027-03-16', end: '2027-05-10', sdgs: ['8'], target: '8.6 · Reduce youth not in employment, education or training', description: 'Increases youth employability through career guidance, technical training, and soft skills development.', booklet: '#' },
+    { title: 'On The Map', country: 'Peru', duration: 4, project: 2000000, start: '2027-04-06', end: '2027-05-03', sdgs: ['8'], target: '8.9 · Sustainable tourism and local products', description: 'Boosts local economies by digitalizing small businesses and promoting sustainable tourism.', booklet: '#' },
+    { title: 'Equify', country: 'Brazil', duration: 6, project: 2600000, start: '2027-04-13', end: '2027-05-24', sdgs: ['10'], target: '10.2 · Social, economic and political inclusion', description: 'Fights discrimination and promotes equal social and economic inclusion for everyone.', booklet: '#' },
+    { title: 'Eco City', country: 'Poland', duration: 8, project: 4800000, start: '2027-05-04', end: '2027-06-28', sdgs: ['12'], target: '12.8 · Awareness for sustainable lifestyles', description: 'Creates community awareness about sustainable urban living and eco-friendly habits.', booklet: '#' },
+    { title: 'Eat 4 Change', country: 'Germany', duration: 4, project: 4100000, start: '2027-05-11', end: '2027-06-07', sdgs: ['12'], target: '12.8 · Awareness for sustainable lifestyles', description: 'Encourages conscious consumption by highlighting the environmental impact of our diets.', booklet: '#' },
+    { title: 'Green Leaders', country: 'Kenya', duration: 6, project: 1900000, start: '2027-06-01', end: '2027-07-12', sdgs: ['13'], target: '13.3 · Climate change education and awareness', description: 'Educates communities on climate change and develops concrete action plans to protect the environment.', booklet: '#' },
+    { title: 'Aquatica', country: 'Mexico', duration: 8, project: 3600000, start: '2027-06-15', end: '2027-08-09', sdgs: ['14'], target: '14.1 · Reduce marine pollution', description: 'Conducts hands-on activities to protect marine wildlife and ensure coastal sustainability.', booklet: '#' },
+    { title: 'Explorer', country: 'South Korea', duration: 6, project: 7500000, start: '2027-07-06', end: '2027-08-16', sdgs: ['15'], target: '15.1 · Conserve terrestrial and freshwater ecosystems', description: 'Develops ecological knowledge and intercultural skills needed to live in harmony with nature.', booklet: '#' },
+    { title: 'Rooted', country: 'Sri Lanka', duration: 4, project: 1600000, start: '2027-07-13', end: '2027-08-09', sdgs: ['15'], target: '15.5 · Halt biodiversity loss', description: 'Strengthens community capacity to prevent habitat loss and protect local wildlife.', booklet: '#' },
+    { title: 'Myself, My World', country: 'Japan', duration: 6, project: 7400000, start: '2027-08-03', end: '2027-09-13', sdgs: ['17'], target: '17.16 · Global partnership for sustainable development', description: 'Strengthens partnerships for SDG implementation through collaborative community events.', booklet: '#' },
+    { title: 'Scale Up!', country: 'Egypt', duration: 8, project: 3300000, start: '2027-08-17', end: '2027-10-11', sdgs: ['17'], target: '17.17 · Effective partnerships for sustainable development', description: 'Builds the capacity of local NGOs to maximize their social impact within their communities.', booklet: '#' }
   ];
   OPPORTUNITIES.forEach(function(o) { o.cost = EXCHANGE_FEE + o.project; });
 
@@ -399,7 +404,7 @@
     { name: 'CEM Name 4', role: 'CEM · Batch 2026', bio: 'Short intro: what you help with and what to expect at induction.', photo: 'https://placehold.co/400x400?text=CEM+4', slots: [ { date: 'Tue, 13 Jan', time: '13:00' }, { date: 'Thu, 15 Jan', time: '16:00' } ] }
   ];
 
-  // Centralized LEAD form (Google Form). Use the normal form link; file upload needs the respondent to sign in to Google.
+  // Fallback LEAD form link. Normally set per CEM in the Google Sheet (cem tab, column form_url).
   var FORM_URL = '';
   // Optional prefill: in Google Forms, ⋮ → Get pre-filled link, fill dummy values, then copy each entry.XXXX id here.
   var FORM_PREFILL = { cem: '', date: '', time: '' };
@@ -429,6 +434,9 @@
     '9': 'Industry & innovation', '10': 'Reduced inequalities', '11': 'Sustainable cities',
     '12': 'Responsible consumption', '13': 'Climate action', '14': 'Life below water', '15': 'Life on land', '17': 'Partnerships for the goals'
   };
+
+  // SDG logos for the filter: paste HD transparent image URLs. Leave '' to show the text label instead.
+  var SDG_LOGOS = { '3': '', '4': '', '5': '', '8': '', '10': '', '12': '', '13': '', '14': '', '15': '', '17': '' };
 
   /* ---------- END CUSTOMIZE ---------- */
 
@@ -520,6 +528,7 @@
           project: project,
           cost: EXCHANGE_FEE + project,
           start: /^\d{4}-\d{2}-\d{2}$/.test(r.start) ? r.start : '',
+          end: /^\d{4}-\d{2}-\d{2}$/.test(r.end) ? r.end : '',
           sdgs: (r.sdgs || '').split(',').map(function(s) { return s.replace(/\D/g, ''); }).filter(Boolean),
           target: r.target,
           description: r.description,
@@ -537,9 +546,10 @@
       if (!r.cem) return;
       var cem = byName[r.cem];
       if (!cem) {
-        cem = byName[r.cem] = { name: r.cem, role: r.role, bio: r.bio, photo: r.photo_url, slots: [] };
+        cem = byName[r.cem] = { name: r.cem, role: r.role, bio: r.bio, photo: r.photo_url, formUrl: '', slots: [] };
         list.push(cem);
       }
+      if (!cem.formUrl && r.form_url) cem.formUrl = r.form_url;
       if (r.date && r.time) cem.slots.push({ date: r.date, time: r.time });
     });
     return list;
@@ -581,8 +591,11 @@
     var html = '';
     sdgKeys.forEach(function(s) {
       state.sdgs[s] = false;
-      var label = SDG_LABELS[s] ? ' · ' + SDG_LABELS[s] : '';
-      html += '<label><input type="checkbox" value="' + esc(s) + '"> SDG ' + esc(s) + esc(label) + '</label>';
+      var logo = SDG_LOGOS[s];
+      var name = 'SDG ' + s + (SDG_LABELS[s] ? ' · ' + SDG_LABELS[s] : '');
+      html += logo
+        ? '<label class="logo"><input type="checkbox" value="' + esc(s) + '"><img src="' + esc(logo) + '" alt="' + esc(name) + '" title="' + esc(name) + '"></label>'
+        : '<label><input type="checkbox" value="' + esc(s) + '"> ' + esc(name) + '</label>';
     });
     $('gvh-sdg').innerHTML = html;
   }
@@ -615,13 +628,12 @@
   function renderOpps() {
     var results = sorted(OPPORTUNITIES.filter(matches));
     $('gvh-opps').innerHTML = results.map(function(o) {
-      var when = o.start ? 'Starts ' + fmtDate(o.start) : 'Start date TBA';
-      var info = [o.country, o.duration + ' weeks', when].join(' · ');
-      var second = [o.target, tierOf(o.cost).label, 'est. IDR ' + fmtNum(o.cost)].filter(Boolean).join(' · ');
+      var dates = o.start ? fmtDate(o.start) + (o.end ? ' – ' + fmtDate(o.end) : '') : 'Start date TBA';
       return '<article class="opp">' +
         '<h3>' + esc(o.title) + '</h3>' +
-        '<div class="meta">' + esc(info) + '</div>' +
-        '<div class="meta">' + esc(second) + ' <button type="button" class="fee-toggle">Fee details</button></div>' +
+        '<div class="meta">' + esc(o.country) + ' · ' + esc(o.duration) + ' weeks</div>' +
+        '<div class="meta">' + esc(dates) + '</div>' +
+        '<div class="meta">IDR ' + fmtNum(o.cost) + ' <button type="button" class="fee-toggle">Fee Details</button></div>' +
         '<div class="fees">' +
           '<div class="fee-row"><span>Exchange fee</span><span>' + fmtNum(EXCHANGE_FEE) + ' IDR</span></div>' +
           '<small>Paid once you have been selected.</small>' +
@@ -629,9 +641,9 @@
           '<small>Paid once your opportunity begins. Covers leadership spaces, airport pickups, accommodation and administrative costs.</small>' +
           '<div class="fee-row total"><b>Total fee</b><b>' + fmtNum(o.cost) + ' IDR</b></div>' +
         '</div>' +
-        '<div class="tags">' + o.sdgs.map(function(s) { return '<span class="tag">SDG ' + esc(s) + '</span>'; }).join('') + '</div>' +
+        '<div class="tags">' + (o.target ? '<span class="tag">SDGs ' + esc(String(o.target).split(' · ')[0].replace(/^SDG Target\s*/i, '')) + '</span>' : '') + '</div>' +
         '<p>' + esc(o.description) + '</p>' +
-        '<a class="btn" href="' + esc(o.booklet) + '" target="_blank" rel="noopener">View booklet</a>' +
+        '<a class="btn" href="' + esc(o.booklet) + '" target="_blank" rel="noopener">View Booklet</a>' +
       '</article>';
     }).join('');
     $('gvh-count').textContent = results.length + ' of ' + OPPORTUNITIES.length + ' programmes';
@@ -676,13 +688,20 @@
 
   // Build the LEAD form link for one CEM + time, prefilled if FORM_PREFILL is set
   function formLink(cem, slot) {
-    if (!FORM_URL) return '';
+    var base = cem.formUrl || FORM_URL;
+    if (!base) return '';
     var params = ['usp=pp_url'];
     if (FORM_PREFILL.cem) params.push(FORM_PREFILL.cem + '=' + encodeURIComponent(cem.name));
     if (FORM_PREFILL.date) params.push(FORM_PREFILL.date + '=' + encodeURIComponent(slot.date));
     if (FORM_PREFILL.time) params.push(FORM_PREFILL.time + '=' + encodeURIComponent(slot.time));
-    var sep = FORM_URL.indexOf('?') === -1 ? '?' : '&';
-    return FORM_URL + sep + params.join('&');
+    var sep = base.indexOf('?') === -1 ? '?' : '&';
+    return base + sep + params.join('&');
+  }
+
+  // "Book NOW!" uses the first form link found in the sheet (or the fallback in CUSTOMIZE)
+  function generalFormUrl() {
+    for (var i = 0; i < CEM_MEMBERS.length; i++) { if (CEM_MEMBERS[i].formUrl) return CEM_MEMBERS[i].formUrl; }
+    return FORM_URL;
   }
 
   function renderCems() {
@@ -704,17 +723,21 @@
         '<h3>' + esc(cem.name) + '</h3>' +
         '<div class="meta">' + esc(cem.role) + '</div>' +
         '<p>' + esc(cem.bio) + '</p>' +
-        '<button type="button" class="btn ghost sched-toggle" data-i="' + i + '">View schedule</button>' +
+        '<button type="button" class="btn ghost sched-toggle" data-i="' + i + '">View Schedule</button>' +
         '<div class="sched" id="sched-' + i + '">' + slots + '</div>' +
       '</article>';
     }).join('');
+    var book = $('gvh-book-now');
+    var general = generalFormUrl();
+    if (general) { book.href = general; book.removeAttribute('aria-disabled'); }
+    else { book.href = '#'; book.setAttribute('aria-disabled', 'true'); }
   }
 
   $('gvh-cems').addEventListener('click', function(e) {
     var btn = e.target.closest('.sched-toggle');
     if (!btn) return;
     var open = $('sched-' + btn.getAttribute('data-i')).classList.toggle('open');
-    btn.textContent = open ? 'Hide schedule' : 'View schedule';
+    btn.textContent = open ? 'Hide Schedule' : 'View Schedule';
   });
 
   // Fee details: open and close per programme
@@ -723,7 +746,7 @@
     if (!btn) return;
     var box = btn.closest('.opp').querySelector('.fees');
     var open = box.classList.toggle('open');
-    btn.textContent = open ? 'Hide fee details' : 'Fee details';
+    btn.textContent = open ? 'Hide Fee Details' : 'Fee Details';
   });
 
   /* ---------- EP map: zoom to Malang, zoom out, EPs fly out ---------- */
