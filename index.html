@@ -1,0 +1,928 @@
+<!--
+  AIESEC in UB — Global Volunteer Hub (Google Sheet version)
+  Embed → Code → Hidden → Inline
+  Content lives in a Google Sheet (4 tabs). Paste each tab's "Publish to web (CSV)" link
+  into SHEET_URLS in the CUSTOMIZE section. Empty link = built-in data is used.
+  Pages: 1 Introduction · 2 Opportunities · 3 EP Testimonials · 4 Induction Booking
+  The world map loads D3 and world-atlas from cdn.jsdelivr.net.
+-->
+
+<style>
+  .gvh { --pink: #F85A40; --pink-soft: #FDE3DB; --plum: #333333; --cream: #FFFFFF; --line: #F6C3B5; color: var(--plum); line-height: 1.55; max-width: 1100px; margin: 0 auto; font-family: inherit; }
+  .gvh * { box-sizing: border-box; }
+  .gvh a { color: var(--plum); }
+
+  /* Top nav (page switcher) */
+  .gvh-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; position: sticky; top: 0; z-index: 9990; background: var(--cream); padding: 12px; border-radius: 0 0 14px 14px; box-shadow: 0 2px 10px rgba(74,27,63,.12); margin-bottom: 24px; }
+  .gvh-nav a { padding: 8px 14px; border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 600; border: 1px solid var(--pink); }
+  .gvh-nav a:hover, .gvh-nav a.active { background: var(--pink); color: #fff; }
+
+  /* Each page */
+  .gvh-page { scroll-margin-top: 80px; min-height: 80vh; background: var(--cream); border-radius: 14px; padding: 36px 28px; margin-bottom: 32px; box-shadow: 0 2px 10px rgba(74,27,63,.08); }
+  .gvh-pagenum { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; opacity: .65; margin-bottom: 6px; }
+  .gvh h1 { font-size: 32px; margin: 0 0 8px; line-height: 1.2; }
+  .gvh h2 { font-size: 26px; margin: 0 0 6px; }
+  .gvh h3 { font-size: 18px; margin: 0 0 6px; }
+  .gvh h1 span, .gvh h2 span { color: var(--pink); }
+  .gvh .intro { margin: 0 0 22px; opacity: .88; font-size: 16px; }
+  .gvh .kicker { display: inline-block; background: var(--pink-soft); padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+  .gvh .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .gvh .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .gvh .card ul { margin: 8px 0 0; padding-left: 18px; font-size: 15px; }
+  .gvh .card li { margin-bottom: 6px; }
+  .gvh .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+  .gvh .step { background: var(--pink-soft); border-radius: 10px; padding: 14px; font-size: 14px; }
+  .gvh .step b { display: block; font-size: 15px; margin-bottom: 4px; }
+  .gvh .btn { display: inline-block; padding: 10px 18px; border-radius: 999px; background: var(--plum); color: #fff !important; border: none; font: inherit; font-size: 15px; cursor: pointer; text-decoration: none; }
+  .gvh .btn.ghost { background: transparent; color: var(--plum) !important; border: 1px solid var(--plum); }
+  .gvh .next { margin-top: 24px; text-align: right; }
+
+  /* Opportunities */
+  .gvh .filters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: end; margin-bottom: 14px; }
+  .gvh .field label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; opacity: .75; }
+  .gvh .field select, .gvh .field input { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--plum); font: inherit; font-size: 15px; }
+  .gvh .sdg { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .gvh .sdg label { display: inline-flex; gap: 6px; align-items: center; padding: 5px 11px; border: 1px solid var(--pink); border-radius: 999px; font-size: 13px; cursor: pointer; user-select: none; }
+  .gvh .sdg label.on { background: var(--pink); color: #fff; }
+  .gvh .sort-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; margin-bottom: 14px; }
+  .gvh .count { font-size: 14px; opacity: .75; margin-bottom: 10px; }
+  .gvh .opps { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .gvh .opp { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+  .gvh .opp .meta { font-size: 13px; opacity: .8; }
+  .gvh .opp .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .gvh .opp .tag { background: var(--pink-soft); border-radius: 999px; padding: 2px 9px; font-size: 12px; }
+  .gvh .opp p { margin: 4px 0; font-size: 14px; }
+  .gvh .opp .btn { margin-top: auto; align-self: flex-start; font-size: 13px; padding: 7px 14px; }
+  .gvh .empty { display: none; text-align: center; padding: 20px; border: 1px dashed var(--pink); border-radius: 10px; }
+  .gvh .note { font-size: 13px; opacity: .75; margin-top: 10px; }
+
+  /* Testimonials */
+  .gvh .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .gvh .quote { background: #fff; border-left: 4px solid var(--pink); border-radius: 10px; padding: 16px; margin: 0; font-size: 15px; }
+  .gvh .quote img { width: 100%; height: 140px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; background: var(--pink-soft); }
+  .gvh .quote .who { margin-top: 10px; font-size: 13px; opacity: .8; }
+  .gvh .quote .photo-slot { width: 100%; height: 140px; border: 2px dashed var(--pink); border-radius: 8px; background: #FFF7F4; display: flex; align-items: center; justify-content: center; color: #777; font-size: 13px; margin-bottom: 10px; }
+
+  /* EP map */
+  .gvh .map-stat { text-align: center; margin-bottom: 14px; }
+  .gvh .map-stat .big { font-size: 44px; font-weight: 700; color: var(--pink); line-height: 1.1; }
+  .gvh .map-wrap { position: relative; width: 100%; aspect-ratio: 2 / 1; border-radius: 12px; overflow: hidden; background: #f6e6f2; border: 1px solid var(--line); }
+  .gvh .map-wrap svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .gvh .map-label { position: absolute; top: 12px; left: 12px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; opacity: 0; transition: opacity .5s; pointer-events: none; }
+  .gvh .map-label.show { opacity: 1; }
+  .gvh .map-fallback { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; font-size: 14px; opacity: .7; }
+  .gvh .map-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 22px; }
+  .gvh .map-chips span { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; font-size: 13px; }
+
+  /* Booking */
+  .gvh .cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; background: var(--pink-soft); border-radius: 12px; padding: 16px 20px; margin-bottom: 22px; }
+  .gvh .cta strong { font-size: 18px; }
+  .gvh .cem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .gvh .cem { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .gvh .cem img, .gvh .cem .cem-ph { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; background: var(--pink-soft); }
+  .gvh .cem h3 { margin: 6px 0 0; font-size: 17px; }
+  .gvh .cem .meta { font-size: 13px; opacity: .8; }
+  .gvh .cem p { margin: 2px 0 6px; font-size: 14px; }
+  .gvh .cem .sched-toggle { align-self: flex-start; margin-top: auto; font-size: 13px; padding: 7px 14px; }
+  .gvh .sched { display: none; grid-template-columns: 1fr; gap: 6px; margin-top: 8px; }
+  .gvh .sched.open { display: grid; }
+  .gvh .slot-btn { display: block; padding: 7px 10px; border: 1px solid var(--pink); border-radius: 8px; font-size: 13px; text-decoration: none; text-align: center; }
+  .gvh .slot-btn:hover { background: var(--pink); color: #fff; }
+  .gvh .slot-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+
+  /* Fee breakdown */
+  .gvh .fee-toggle { background: none; border: none; padding: 0 0 0 6px; color: var(--pink); font: inherit; font-size: 13px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+  .gvh .fees { display: none; margin-top: 8px; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: #FFFAF8; font-size: 14px; }
+  .gvh .fees.open { display: block; }
+  .gvh .fee-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; }
+  .gvh .fees small { display: block; opacity: .7; font-size: 12px; margin-bottom: 4px; }
+  .gvh .fee-row.total { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 10px; }
+
+  /* Intro page: hero, stat band, support list, closing CTA */
+  .gvh .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center; margin-bottom: 28px; }
+  .gvh .hero h1 { font-size: 40px; }
+  .gvh .hero-img img { width: 100%; border-radius: 12px; display: block; background: var(--pink-soft); }
+  .gvh .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .gvh .cols-3 { margin-bottom: 26px; }
+  .gvh .cols-3 .card p { margin: 0; font-size: 15px; }
+  .gvh .cols-3 .card h3 { text-transform: none; font-size: 17px; }
+  .gvh .stat-band { margin: 0 0 26px; }
+  .gvh .section-h { font-size: 20px; font-weight: 900; text-transform: none; margin: 26px 0 12px; }
+  .gvh .steps { margin-top: 0; grid-template-columns: repeat(5, 1fr); }
+  .gvh .brand { text-transform: none; }
+  .gvh .support { margin: 0 0 26px; padding-left: 20px; font-size: 15px; }
+  .gvh .support li { margin-bottom: 8px; }
+  .gvh .closing { flex-direction: column; align-items: flex-start; }
+  .gvh .explore-more { margin-top: 26px; }
+  @media (max-width: 860px) {
+    .gvh .hero { grid-template-columns: 1fr; }
+    .gvh .hero h1 { font-size: 30px; }
+    .gvh .cem-grid { grid-template-columns: 1fr 1fr; }
+    .gvh .cols-3, .gvh .quotes { grid-template-columns: 1fr; }
+    .gvh .steps, .gvh .filters { grid-template-columns: 1fr 1fr; }
+    .gvh h1 { font-size: 26px; }
+  }
+  @media (max-width: 520px) {
+    .gvh .steps, .gvh .filters, .gvh .sort-row, .gvh .cem-grid { grid-template-columns: 1fr; }
+    .gvh-page { padding: 24px 18px; }
+  }
+</style>
+
+<style>
+  /* Theme: coral bars, charcoal buttons, Lato, lowercase headings */
+  @import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap');
+  .gvh { font-family: 'Lato', Arial, sans-serif; color: #333; }
+  .gvh h1 { font-weight: 900; text-transform: lowercase; color: #333; font-size: 38px; }
+  .gvh h1 span { color: var(--pink); }
+  .gvh h2 { display: block; background: var(--pink); color: #fff; font-weight: 900; text-transform: lowercase; font-size: 28px; padding: 14px 22px; margin: 0 0 20px; border-radius: 4px; }
+  .gvh h2 span { color: #fff; }
+  .gvh h2::after { content: '.'; }
+  .gvh h3 { font-weight: 700; color: #333; text-transform: lowercase; }
+  .gvh .intro { color: #444; font-weight: 400; }
+  .gvh .note { color: #555; }
+  .gvh .kicker { background: var(--pink); color: #fff; text-transform: lowercase; font-weight: 700; }
+  .gvh-pagenum { color: var(--pink); opacity: 1; font-weight: 700; }
+  .gvh-page { background: #fff; box-shadow: 0 2px 14px rgba(0,0,0,.06); }
+  .gvh-nav { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  .gvh-nav a { font-weight: 700; color: #333; text-transform: lowercase; border-color: #333; }
+  .gvh-nav a:hover, .gvh-nav a.active { background: var(--pink); border-color: var(--pink); color: #fff; }
+  .gvh .btn { background: #333; color: #fff !important; font-weight: 700; text-transform: lowercase; letter-spacing: .02em; border-radius: 4px; }
+  .gvh .btn:hover { background: var(--pink); }
+  .gvh .btn.ghost { background: transparent; color: #333 !important; border: 2px solid #333; }
+  .gvh .btn.ghost:hover { background: var(--pink); border-color: var(--pink); color: #fff !important; }
+  .gvh .card { border-left: 6px solid var(--pink); }
+  .gvh .step { background: #FFF1EC; border-top: 4px solid var(--pink); }
+  .gvh .step b { color: var(--pink); }
+  .gvh .opp .tag { background: var(--pink-soft); color: #333; }
+  .gvh .sdg label { border-color: var(--pink); color: #333; }
+  .gvh .sdg label.on { background: var(--pink); color: #fff; }
+  .gvh .cta { background: var(--pink); color: #fff; }
+  .gvh .cta strong { color: #fff; }
+  .gvh .cta .btn { background: #fff; color: #333 !important; }
+  .gvh .cta .btn:hover { background: #333; color: #fff !important; }
+  .gvh .quote { border-left-color: var(--pink); }
+  .gvh .cem, .gvh .opp { border-color: var(--line); }
+  .gvh .slot-btn { border-color: var(--pink); color: #333; }
+  .gvh .slot-btn:hover { background: var(--pink); color: #fff; }
+  .gvh .empty { border-color: var(--pink); }
+  .gvh .map-wrap { background: #FDEBE5; border-color: var(--line); }
+  .gvh .map-label { border-color: var(--pink); color: #333; text-transform: lowercase; }
+  .gvh .map-chips span { border-color: var(--line); }
+  .gvh .map-stat .big { color: var(--pink); }
+</style>
+
+<div class="gvh" id="gvh">
+
+  <nav class="gvh-nav" aria-label="Hub pages">
+    <a href="#page-intro" class="active">1 · Introduction</a>
+    <a href="#page-opportunities">2 · Opportunities</a>
+    <a href="#page-testimonials">3 · EP Testimonials</a>
+    <a href="#page-booking">4 · Induction Booking</a>
+  </nav>
+
+  <!-- PAGE 1: GV INTRODUCTION -->
+  <section class="gvh-page" id="page-intro">
+    <div class="gvh-pagenum">Page 1 of 4</div>
+
+    <div class="hero">
+      <div class="hero-text">
+        <span class="kicker"><span class="brand">AIESEC in UB</span> · Global Volunteer</span>
+        <h1>Volunteer abroad <span>with <span class="brand">AIESEC in UB</span></span></h1>
+        <p class="intro">Develop your leadership through a volunteering project that contributes to the Sustainable Development Goals.</p>
+        <div class="hero-btns">
+          <a class="btn" href="#page-booking">Become a volunteer</a>
+          <a class="btn ghost" href="#page-opportunities">Learn more</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <!-- CUSTOMIZE: replace with a photo of your EPs or GV projects -->
+        <img src="https://placehold.co/800x560?text=Hero+image" alt="Volunteers on a Global Volunteer project">
+      </div>
+    </div>
+
+    <div class="cols-3">
+      <div class="card">
+        <h3>Cross-Cultural Experience</h3>
+        <p>Experience a new culture, meet like-minded people, and expand your network across the world while volunteering.</p>
+      </div>
+      <div class="card">
+        <h3>Develop Yourself</h3>
+        <p>Step out of your comfort zone and live in a challenging environment that builds your leadership, personal skills and language abilities.</p>
+      </div>
+      <div class="card">
+        <h3>Contribute to the Sustainable Development Goals</h3>
+        <p>Find a project around the world that supports a cause you care about. Every Global Volunteer project is designed to contribute to the SDGs.</p>
+      </div>
+    </div>
+
+    <div class="cta stat-band">
+      <strong><span id="gvh-stat-ep">45+</span> EPs from <span class="brand">AIESEC in UB</span> went abroad in the last 3 years.</strong>
+      <a class="btn" href="#page-testimonials">Hear from them →</a>
+    </div>
+
+    <h3 class="section-h">How it works</h3>
+    <div class="steps">
+      <div class="step"><b>1. Book an Induction</b>Pick a CEM and a time to learn more about GV.</div>
+      <div class="step"><b>2. Sign Up</b>Fill in the LEAD profile form and upload your CV.</div>
+      <div class="step"><b>3. Project Matching</b>We match your profile with a project that fits.</div>
+      <div class="step"><b>4. Selection Process</b>Interview with the host LC and complete the selection steps.</div>
+      <div class="step"><b>5. Prepare to Go</b>Get your documents, insurance and departure ready.</div>
+    </div>
+
+    <h3 class="section-h">Why volunteer with <span class="brand">AIESEC in UB</span>?</h3>
+    <ul class="support">
+      <li><strong>Get a space to understand GV better</strong> through the induction.</li>
+      <li><strong>Get support before your interview</strong>: project matching, CV review and interview simulation.</li>
+      <li><strong>Get support after you're accepted</strong>: insurance arrangements, document, personal, and growth preparation before you leave, guidance while you're in the destination country, weekly check-ins, and help tracking whether you've achieved your goals.</li>
+      <li><strong>Get an international-based certificate.</strong></li>
+      <li><strong>Get potential academic recognition</strong> for KKN through the GV x KKN Program (for 4th semester and above only).</li>
+    </ul>
+
+    <div class="cta closing">
+      <strong>Ready to volunteer abroad?</strong>
+      <div class="hero-btns">
+        <a class="btn" href="#page-opportunities">Explore opportunities</a>
+        <a class="btn ghost" href="#page-booking">Book an induction</a>
+      </div>
+    </div>
+
+    <div class="next"><a class="btn" href="#page-opportunities">Next: Opportunities →</a></div>
+  </section>
+
+  <!-- PAGE 2: OPPORTUNITY SHOWCASE -->
+  <section class="gvh-page" id="page-opportunities">
+    <div class="gvh-pagenum">Page 2 of 4</div>
+    <h2>Find your <span>GV programme</span></h2>
+    <p class="intro">Programmes shared by selected Host LCs. Narrow the list to what fits your budget, schedule and interests.</p>
+
+    <div class="filters">
+      <div class="field">
+        <label for="gvh-search">Search</label>
+        <input type="search" id="gvh-search" placeholder="Country, project or keyword">
+      </div>
+      <div class="field">
+        <label for="gvh-country">Country</label>
+        <select id="gvh-country"><option value="">All countries</option></select>
+      </div>
+      <div class="field">
+        <label for="gvh-duration">Duration</label>
+        <select id="gvh-duration">
+          <option value="">Any duration</option>
+          <option value="4">4 weeks</option>
+          <option value="6">6 weeks</option>
+          <option value="8">8 weeks</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="gvh-tier">Investment</label>
+        <select id="gvh-tier">
+          <option value="">All levels</option>
+          <option value="explorer">Explorer · under IDR 5M</option>
+          <option value="leader">Leader · IDR 5M – 10M</option>
+          <option value="global">Global · IDR 10M+</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field"><label>SDGs</label></div>
+    <div class="sdg" id="gvh-sdg"></div>
+
+    <div class="sort-row">
+      <div class="field">
+        <label for="gvh-sort">Sort by</label>
+        <select id="gvh-sort">
+          <option value="default">Featured</option>
+          <option value="price-asc">Investment: low to high</option>
+          <option value="price-desc">Investment: high to low</option>
+          <option value="timeline">Timeline: closest to farthest</option>
+          <option value="country">Country A–Z</option>
+        </select>
+      </div>
+      <button type="button" class="btn ghost" id="gvh-reset">Reset filters</button>
+    </div>
+
+    <div class="count" id="gvh-count"></div>
+    <div class="opps" id="gvh-opps"></div>
+    <div class="empty" id="gvh-empty">No programmes match these filters yet. Try widening your search, or <a href="#page-booking">book an induction</a> to ask a CEM member.</div>
+    <p class="note">Fees are estimates. Final costs and eligibility are set by each Host LC and may change. Confirm the latest details in the booklet before applying.</p>
+    <div class="cta explore-more">
+      <strong>Want to explore more opportunities?</strong>
+      <a class="btn" href="https://aiesec.org/global-volunteer" target="_blank" rel="noopener">Explore more on <span class="brand">AIESEC.org</span> →</a>
+    </div>
+    <div class="next"><a class="btn" href="#page-testimonials">Next: EP Testimonials →</a></div>
+  </section>
+
+  <!-- PAGE 3: EP TESTIMONIALS -->
+  <section class="gvh-page" id="page-testimonials">
+    <div class="gvh-pagenum">Page 3 of 4</div>
+    <h2>Hear from <span>EPs</span></h2>
+    <p class="intro">Real experiences from past participants: what they did, what surprised them, and what they would tell you before you go.</p>
+    <div class="map-stat">
+      <div class="big" id="gvh-ep-count">0+</div>
+      <div>EPs we have sent in the last 3 years, around the world</div>
+    </div>
+    <div class="map-wrap" id="gvh-map">
+      <div class="map-label" id="gvh-map-label">Malang, East Java</div>
+      <div class="map-fallback" id="gvh-map-fallback">The map could not load right now.</div>
+    </div>
+    <div class="map-chips" id="gvh-map-chips"></div>
+    <div class="quotes" id="gvh-quotes"></div>
+    <div class="next"><a class="btn" href="#page-booking">Next: Induction Booking →</a></div>
+  </section>
+
+  <!-- PAGE 4: INDUCTION BOOKING -->
+  <section class="gvh-page" id="page-booking">
+    <div class="gvh-pagenum">Page 4 of 4</div>
+    <h2>Tell us about <span>you</span>, then book your induction</h2>
+    <p class="intro">Meet the four CEM members, pick a time that works for you, and fill in the LEAD form. Your CV goes in the same form so your CEM can review it before induction.</p>
+    <div class="cta">
+      <strong>Want to learn more? Book an induction NOW!</strong>
+      <a class="btn" href="#gvh-cems">See available CEMs ↓</a>
+    </div>
+    <div class="cem-grid" id="gvh-cems"></div>
+    <p class="note">Pick a CEM, then click a time. It opens the LEAD form, where you tell us your details, choose your CEM and time, and upload your CV so CEM can review it before the induction.</p>
+  </section>
+
+</div>
+
+<script>
+(function() {
+  /* ---------- CUSTOMIZE ---------- */
+
+  // Google Sheet links. In the sheet: File → Share → Publish to web → pick the tab → format CSV → Publish → copy the link.
+  // Leave a link empty to use the built-in data below for that section.
+  var SHEET_URLS = {
+    programmes: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vT0nyx34eN8Yt2SrJcJUDaTuJ0eP3TEPRZhtBC3-H9jVdcAdrA39EZhALhVZSifmUZD6FSDpr0JxLJf/pub?gid=1395617564&single=true&output=csv',   // tab "programmes"
+    ep: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vT0nyx34eN8Yt2SrJcJUDaTuJ0eP3TEPRZhtBC3-H9jVdcAdrA39EZhALhVZSifmUZD6FSDpr0JxLJf/pub?gid=925953902&single=true&output=csv',           // tab "ep"
+    cem: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vT0nyx34eN8Yt2SrJcJUDaTuJ0eP3TEPRZhtBC3-H9jVdcAdrA39EZhALhVZSifmUZD6FSDpr0JxLJf/pub?gid=952012925&single=true&output=csv',          // tab "cem"
+    map: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vT0nyx34eN8Yt2SrJcJUDaTuJ0eP3TEPRZhtBC3-H9jVdcAdrA39EZhALhVZSifmUZD6FSDpr0JxLJf/pub?gid=1675715401&single=true&output=csv'           // tab "map"
+  };
+
+  // Exchange fee is the same everywhere (kept in code, not in the sheet).
+  var EXCHANGE_FEE = 3000000;
+
+  // Built-in fallback: GV portfolio projects. duration = 4, 6 or 8 weeks. start = YYYY-MM-DD. sdgs = goal numbers. project = project fee (IDR).
+  var OPPORTUNITIES = [
+    { title: 'Heartbeat', country: 'Thailand', duration: 6, project: 1800000, start: '2027-01-12', sdgs: ['3'], target: 'SDG Target 3.4', description: 'Promotes healthy lifestyles by raising awareness about non-communicable diseases and mental health.', booklet: '#' },
+    { title: 'Fingerprint', country: 'Vietnam', duration: 4, project: 1200000, start: '2027-01-19', sdgs: ['4'], target: 'SDG Target 4.4', description: 'Equips individuals of all ages with digital and creative skills through artistic production.', booklet: '#' },
+    { title: 'Global Classroom', country: 'Philippines', duration: 8, project: 2400000, start: '2027-02-02', sdgs: ['4'], target: 'SDG Target 4.6', description: 'Enhances literacy and global citizenship by integrating SDG themes into school subjects.', booklet: '#' },
+    { title: 'Discover', country: 'Nepal', duration: 6, project: 1500000, start: '2027-02-09', sdgs: ['4'], target: 'SDG Target 4.7', description: 'Prepares youth for the future through critical thinking, emotional intelligence, and sustainable practices.', booklet: '#' },
+    { title: 'Happy Bus', country: 'Malaysia', duration: 4, project: 2900000, start: '2027-02-16', sdgs: ['4'], target: 'SDG Target 4.7', description: 'Provides interactive learning spaces and quality education for children in small towns and villages.', booklet: '#' },
+    { title: 'Youth 4 Impact', country: 'Morocco', duration: 8, project: 3000000, start: '2027-03-02', sdgs: ['4'], target: 'SDG Target 4.7', description: 'Empowers youth to take ownership of the SDGs and develop projects for social change.', booklet: '#' },
+    { title: 'Raise Your Voice', country: 'Ghana', duration: 6, project: 2200000, start: '2027-03-09', sdgs: ['5'], target: 'SDG Target 5.1', description: 'Builds awareness about gender equality and supports women’s participation in social life.', booklet: '#' },
+    { title: 'Skill Up!', country: 'Turkey', duration: 8, project: 3500000, start: '2027-03-16', sdgs: ['8'], target: 'SDG Target 8.6', description: 'Increases youth employability through career guidance, technical training, and soft skills development.', booklet: '#' },
+    { title: 'On The Map', country: 'Peru', duration: 4, project: 2000000, start: '2027-04-06', sdgs: ['8'], target: 'SDG Target 8.9', description: 'Boosts local economies by digitalizing small businesses and promoting sustainable tourism.', booklet: '#' },
+    { title: 'Equify', country: 'Brazil', duration: 6, project: 2600000, start: '2027-04-13', sdgs: ['10'], target: 'SDG Target 10.2', description: 'Fights discrimination and promotes equal social and economic inclusion for everyone.', booklet: '#' },
+    { title: 'Eco City', country: 'Poland', duration: 8, project: 4800000, start: '2027-05-04', sdgs: ['12'], target: 'SDG Target 12.8', description: 'Creates community awareness about sustainable urban living and eco-friendly habits.', booklet: '#' },
+    { title: 'Eat 4 Change', country: 'Germany', duration: 4, project: 4100000, start: '2027-05-11', sdgs: ['12'], target: 'SDG Target 12.8', description: 'Encourages conscious consumption by highlighting the environmental impact of our diets.', booklet: '#' },
+    { title: 'Green Leaders', country: 'Kenya', duration: 6, project: 1900000, start: '2027-06-01', sdgs: ['13'], target: 'SDG Target 13.3', description: 'Educates communities on climate change and develops concrete action plans to protect the environment.', booklet: '#' },
+    { title: 'Aquatica', country: 'Mexico', duration: 8, project: 3600000, start: '2027-06-15', sdgs: ['14'], target: 'SDG Target 14.1', description: 'Conducts hands-on activities to protect marine wildlife and ensure coastal sustainability.', booklet: '#' },
+    { title: 'Explorer', country: 'South Korea', duration: 6, project: 7500000, start: '2027-07-06', sdgs: ['15'], target: 'SDG Target 15.1', description: 'Develops ecological knowledge and intercultural skills needed to live in harmony with nature.', booklet: '#' },
+    { title: 'Rooted', country: 'Sri Lanka', duration: 4, project: 1600000, start: '2027-07-13', sdgs: ['15'], target: 'SDG Target 15.5', description: 'Strengthens community capacity to prevent habitat loss and protect local wildlife.', booklet: '#' },
+    { title: 'Myself, My World', country: 'Japan', duration: 6, project: 7400000, start: '2027-08-03', sdgs: ['17'], target: 'SDG Target 17.16', description: 'Strengthens partnerships for SDG implementation through collaborative community events.', booklet: '#' },
+    { title: 'Scale Up!', country: 'Egypt', duration: 8, project: 3300000, start: '2027-08-17', sdgs: ['17'], target: 'SDG Target 17.17', description: 'Builds the capacity of local NGOs to maximize their social impact within their communities.', booklet: '#' }
+  ];
+  OPPORTUNITIES.forEach(function(o) { o.cost = EXCHANGE_FEE + o.project; });
+
+  // Built-in fallback: EP testimonials. image = photo URL ('' shows the "Add EP photo here" box).
+  var TESTIMONIALS = [
+    { quote: 'I went in thinking I would only teach. I came out having learned how to listen first.', name: 'EP name, programme, year', image: '' },
+    { quote: 'The hardest part was the first week. By week four, my team felt like family.', name: 'EP name, programme, year', image: '' },
+    { quote: 'Be ready to adapt. Plans changed often, and that taught me more than any plan did.', name: 'EP name, programme, year', image: '' }
+  ];
+
+  // Built-in fallback: four CEM members. Each slot opens the LEAD form.
+  var CEM_MEMBERS = [
+    { name: 'CEM Name 1', role: 'CEM · Batch 2026', bio: 'Short intro: what you help with and what to expect at induction.', photo: 'https://placehold.co/400x400?text=CEM+1', slots: [ { date: 'Mon, 12 Jan', time: '10:00' }, { date: 'Mon, 12 Jan', time: '13:00' }, { date: 'Wed, 14 Jan', time: '15:00' } ] },
+    { name: 'CEM Name 2', role: 'CEM · Batch 2026', bio: 'Short intro: what you help with and what to expect at induction.', photo: 'https://placehold.co/400x400?text=CEM+2', slots: [ { date: 'Tue, 13 Jan', time: '11:00' }, { date: 'Thu, 15 Jan', time: '09:00' } ] },
+    { name: 'CEM Name 3', role: 'CEM · Batch 2026', bio: 'Short intro: what you help with and what to expect at induction.', photo: 'https://placehold.co/400x400?text=CEM+3', slots: [ { date: 'Mon, 12 Jan', time: '14:00' }, { date: 'Fri, 16 Jan', time: '10:00' } ] },
+    { name: 'CEM Name 4', role: 'CEM · Batch 2026', bio: 'Short intro: what you help with and what to expect at induction.', photo: 'https://placehold.co/400x400?text=CEM+4', slots: [ { date: 'Tue, 13 Jan', time: '13:00' }, { date: 'Thu, 15 Jan', time: '16:00' } ] }
+  ];
+
+  // Centralized LEAD form (Google Form). Use the normal form link; file upload needs the respondent to sign in to Google.
+  var FORM_URL = '';
+  // Optional prefill: in Google Forms, ⋮ → Get pre-filled link, fill dummy values, then copy each entry.XXXX id here.
+  var FORM_PREFILL = { cem: '', date: '', time: '' };
+
+  // EP map: where EPs went. Built-in fallback. Total updates automatically.
+  var EP_HOME = { name: 'Malang, East Java', lat: -7.97, lon: 112.63 };
+  var EP_DESTINATIONS = [
+    { country: 'Japan', lat: 36.2, lon: 138.25, count: 5 },
+    { country: 'Thailand', lat: 15.87, lon: 100.99, count: 4 },
+    { country: 'Vietnam', lat: 14.06, lon: 108.28, count: 4 },
+    { country: 'Malaysia', lat: 4.21, lon: 101.98, count: 4 },
+    { country: 'Turkey', lat: 38.96, lon: 35.24, count: 3 },
+    { country: 'Ghana', lat: 7.95, lon: -1.02, count: 3 },
+    { country: 'Poland', lat: 51.92, lon: 19.15, count: 3 },
+    { country: 'Brazil', lat: -14.24, lon: -51.93, count: 3 },
+    { country: 'Germany', lat: 51.17, lon: 10.45, count: 3 },
+    { country: 'South Korea', lat: 35.91, lon: 127.77, count: 3 },
+    { country: 'Morocco', lat: 31.79, lon: -7.09, count: 2 },
+    { country: 'Peru', lat: -9.19, lon: -75.02, count: 2 },
+    { country: 'Kenya', lat: -0.02, lon: 37.91, count: 2 },
+    { country: 'Mexico', lat: 23.63, lon: -102.55, count: 2 },
+    { country: 'Egypt', lat: 26.82, lon: 30.80, count: 2 }
+  ];
+
+  var SDG_LABELS = {
+    '3': 'Good health', '4': 'Quality education', '5': 'Gender equality', '8': 'Decent work',
+    '9': 'Industry & innovation', '10': 'Reduced inequalities', '11': 'Sustainable cities',
+    '12': 'Responsible consumption', '13': 'Climate action', '14': 'Life below water', '15': 'Life on land', '17': 'Partnerships for the goals'
+  };
+
+  /* ---------- END CUSTOMIZE ---------- */
+
+  // Investment levels (estimates). Edit the limits here if the price bands change.
+  var TIERS = [
+    { key: 'explorer', label: 'Explorer', max: 5000000 },
+    { key: 'leader', label: 'Leader', max: 10000000 },
+    { key: 'global', label: 'Global', max: Infinity }
+  ];
+  function tierOf(cost) {
+    for (var i = 0; i < TIERS.length; i++) { if (cost < TIERS[i].max) return TIERS[i]; }
+    return TIERS[TIERS.length - 1];
+  }
+
+  var $ = function(id) { return document.getElementById(id); };
+  var state = { search: '', country: '', duration: '', tier: '', sort: 'default', sdgs: {} };
+  var sdgKeys = [];
+  var EP_TOTAL = 0;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function(ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  function fmtNum(n) { return Number(n).toLocaleString('en-US'); }
+  function fmtDate(iso) {
+    return new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  function epTotal() {
+    return EP_DESTINATIONS.reduce(function(s, d) { return s + d.count; }, 0);
+  }
+
+  /* ---------- Google Sheet reading ---------- */
+
+  // Small CSV parser: handles quoted fields, "" escapes, commas and line breaks inside quotes
+  function parseCSV(text) {
+    var rows = [], row = [], field = '', inQ = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text.charAt(i);
+      if (inQ) {
+        if (c === '"') {
+          if (text.charAt(i + 1) === '"') { field += '"'; i++; } else { inQ = false; }
+        } else { field += c; }
+      } else if (c === '"') {
+        inQ = true;
+      } else if (c === ',') {
+        row.push(field); field = '';
+      } else if (c === '\n' || c === '\r') {
+        if (c === '\r' && text.charAt(i + 1) === '\n') i++;
+        row.push(field); rows.push(row); row = []; field = '';
+      } else {
+        field += c;
+      }
+    }
+    if (field !== '' || row.length) { row.push(field); rows.push(row); }
+    return rows;
+  }
+
+  // Returns an array of objects keyed by the header row (lowercased). Empty array if no link or on error.
+  function readSheet(url) {
+    if (!url) return Promise.resolve([]);
+    return fetch(url, { cache: 'no-store' })
+      .then(function(r) { if (!r.ok) throw new Error('sheet ' + r.status); return r.text(); })
+      .then(function(text) {
+        var rows = parseCSV(text.replace(/^\uFEFF/, ''));
+        if (rows.length < 2) return [];
+        var head = rows[0].map(function(h) { return h.trim().toLowerCase(); });
+        return rows.slice(1)
+          .filter(function(r) { return r.some(function(v) { return v.trim() !== ''; }); })
+          .map(function(r) {
+            var o = {};
+            head.forEach(function(h, i) { o[h] = (r[i] || '').trim(); });
+            return o;
+          });
+      })
+      .catch(function() { return []; });
+  }
+
+  // Sheet rows -> the shapes used by the page
+  function toProgrammes(rows) {
+    return rows
+      .filter(function(r) { return r.title && r.country && Number(String(r.project_fee).replace(/\D/g, '')) > 0; })
+      .map(function(r) {
+        var project = Number(String(r.project_fee).replace(/\D/g, ''));
+        return {
+          title: r.title,
+          country: r.country,
+          duration: parseInt(r.duration, 10) || 0,
+          project: project,
+          cost: EXCHANGE_FEE + project,
+          start: /^\d{4}-\d{2}-\d{2}$/.test(r.start) ? r.start : '',
+          sdgs: (r.sdgs || '').split(',').map(function(s) { return s.replace(/\D/g, ''); }).filter(Boolean),
+          target: r.target,
+          description: r.description,
+          booklet: r.booklet_link || '#'
+        };
+      });
+  }
+  function toTestimonials(rows) {
+    return rows.filter(function(r) { return r.quote; })
+      .map(function(r) { return { quote: r.quote, name: r.name, image: r.photo_url }; });
+  }
+  function toCems(rows) {
+    var list = [], byName = {};
+    rows.forEach(function(r) {
+      if (!r.cem) return;
+      var cem = byName[r.cem];
+      if (!cem) {
+        cem = byName[r.cem] = { name: r.cem, role: r.role, bio: r.bio, photo: r.photo_url, slots: [] };
+        list.push(cem);
+      }
+      if (r.date && r.time) cem.slots.push({ date: r.date, time: r.time });
+    });
+    return list;
+  }
+  function toDestinations(rows) {
+    return rows
+      .filter(function(r) { return r.country && isFinite(parseFloat(r.lat)) && isFinite(parseFloat(r.lon)); })
+      .map(function(r) {
+        return { country: r.country, lat: parseFloat(r.lat), lon: parseFloat(r.lon), count: parseInt(r.count, 10) || 0 };
+      })
+      .filter(function(d) { return d.count > 0; });
+  }
+
+  /* ---------- Page switcher ---------- */
+  var navLinks = document.querySelectorAll('#gvh .gvh-nav a');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(en) {
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function(a) { a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id); });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('#gvh .gvh-page').forEach(function(p) { io.observe(p); });
+  }
+
+  /* ---------- Opportunities ---------- */
+
+  // Rebuild the country dropdown and SDG pills from the current programme list
+  function buildFilters() {
+    var countries = [];
+    OPPORTUNITIES.forEach(function(o) { if (countries.indexOf(o.country) === -1) countries.push(o.country); });
+    $('gvh-country').innerHTML = '<option value="">All countries</option>' +
+      countries.sort().map(function(c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
+
+    sdgKeys = [];
+    OPPORTUNITIES.forEach(function(o) { o.sdgs.forEach(function(s) { if (sdgKeys.indexOf(s) === -1) sdgKeys.push(s); }); });
+    sdgKeys.sort(function(a, b) { return Number(a) - Number(b); });
+    state.sdgs = {};
+    var html = '';
+    sdgKeys.forEach(function(s) {
+      state.sdgs[s] = false;
+      var label = SDG_LABELS[s] ? ' · ' + SDG_LABELS[s] : '';
+      html += '<label><input type="checkbox" value="' + esc(s) + '"> SDG ' + esc(s) + esc(label) + '</label>';
+    });
+    $('gvh-sdg').innerHTML = html;
+  }
+
+  function matches(o) {
+    if (state.search) {
+      var hay = (o.title + ' ' + o.country + ' ' + o.description).toLowerCase();
+      if (hay.indexOf(state.search.toLowerCase()) === -1) return false;
+    }
+    if (state.country && o.country !== state.country) return false;
+    if (state.duration && o.duration !== Number(state.duration)) return false;
+    if (state.tier && tierOf(o.cost).key !== state.tier) return false;
+    var activeSdgs = sdgKeys.filter(function(s) { return state.sdgs[s]; });
+    if (activeSdgs.length && !o.sdgs.some(function(s) { return activeSdgs.indexOf(s) !== -1; })) return false;
+    return true;
+  }
+
+  function sorted(list) {
+    var c = list.slice();
+    if (state.sort === 'price-asc') c.sort(function(a, b) { return a.cost - b.cost; });
+    if (state.sort === 'price-desc') c.sort(function(a, b) { return b.cost - a.cost; });
+    if (state.sort === 'timeline') c.sort(function(a, b) {
+      var sa = a.start || '9999', sb = b.start || '9999';
+      return sa < sb ? -1 : sa > sb ? 1 : 0;
+    });
+    if (state.sort === 'country') c.sort(function(a, b) { return a.country.localeCompare(b.country); });
+    return c;
+  }
+
+  function renderOpps() {
+    var results = sorted(OPPORTUNITIES.filter(matches));
+    $('gvh-opps').innerHTML = results.map(function(o) {
+      var when = o.start ? 'Starts ' + fmtDate(o.start) : 'Start date TBA';
+      var info = [o.country, o.duration + ' weeks', when].join(' · ');
+      var second = [o.target, tierOf(o.cost).label, 'est. IDR ' + fmtNum(o.cost)].filter(Boolean).join(' · ');
+      return '<article class="opp">' +
+        '<h3>' + esc(o.title) + '</h3>' +
+        '<div class="meta">' + esc(info) + '</div>' +
+        '<div class="meta">' + esc(second) + ' <button type="button" class="fee-toggle">Fee details</button></div>' +
+        '<div class="fees">' +
+          '<div class="fee-row"><span>Exchange fee</span><span>' + fmtNum(EXCHANGE_FEE) + ' IDR</span></div>' +
+          '<small>Paid once you have been selected.</small>' +
+          '<div class="fee-row"><span>Project fee · ' + esc(o.country) + '</span><span>' + fmtNum(o.project) + ' IDR</span></div>' +
+          '<small>Paid once your opportunity begins. Covers leadership spaces, airport pickups, accommodation and administrative costs.</small>' +
+          '<div class="fee-row total"><b>Total fee</b><b>' + fmtNum(o.cost) + ' IDR</b></div>' +
+        '</div>' +
+        '<div class="tags">' + o.sdgs.map(function(s) { return '<span class="tag">SDG ' + esc(s) + '</span>'; }).join('') + '</div>' +
+        '<p>' + esc(o.description) + '</p>' +
+        '<a class="btn" href="' + esc(o.booklet) + '" target="_blank" rel="noopener">View booklet</a>' +
+      '</article>';
+    }).join('');
+    $('gvh-count').textContent = results.length + ' of ' + OPPORTUNITIES.length + ' programmes';
+    $('gvh-empty').style.display = results.length ? 'none' : 'block';
+  }
+
+  $('gvh-search').addEventListener('input', function(e) { state.search = e.target.value.trim(); renderOpps(); });
+  $('gvh-country').addEventListener('change', function(e) { state.country = e.target.value; renderOpps(); });
+  $('gvh-duration').addEventListener('change', function(e) { state.duration = e.target.value; renderOpps(); });
+  $('gvh-tier').addEventListener('change', function(e) { state.tier = e.target.value; renderOpps(); });
+  $('gvh-sort').addEventListener('change', function(e) { state.sort = e.target.value; renderOpps(); });
+  $('gvh-sdg').addEventListener('change', function(e) {
+    var cb = e.target;
+    if (cb.type !== 'checkbox') return;
+    state.sdgs[cb.value] = cb.checked;
+    cb.parentNode.classList.toggle('on', cb.checked);
+    renderOpps();
+  });
+  $('gvh-reset').addEventListener('click', function() {
+    $('gvh-search').value = '';
+    ['gvh-country', 'gvh-duration', 'gvh-tier'].forEach(function(id) { $(id).value = ''; });
+    $('gvh-sort').value = 'default';
+    state.search = ''; state.country = ''; state.duration = ''; state.tier = ''; state.sort = 'default';
+    $('gvh-sdg').querySelectorAll('input').forEach(function(cb) { cb.checked = false; cb.parentNode.classList.remove('on'); });
+    sdgKeys.forEach(function(s) { state.sdgs[s] = false; });
+    renderOpps();
+  });
+
+  /* ---------- Testimonials ---------- */
+  function renderQuotes() {
+    $('gvh-quotes').innerHTML = TESTIMONIALS.map(function(t) {
+      return '<figure class="quote">' +
+        (t.image
+          ? '<img src="' + esc(t.image) + '" alt="' + esc(t.name) + '">'
+          : '<div class="photo-slot">Add EP photo here</div>') +
+        '<p style="margin:0">“' + esc(t.quote) + '”</p>' +
+        '<div class="who">' + esc(t.name) + '</div></figure>';
+    }).join('');
+  }
+
+  /* ---------- CEM booking ---------- */
+
+  // Build the LEAD form link for one CEM + time, prefilled if FORM_PREFILL is set
+  function formLink(cem, slot) {
+    if (!FORM_URL) return '';
+    var params = ['usp=pp_url'];
+    if (FORM_PREFILL.cem) params.push(FORM_PREFILL.cem + '=' + encodeURIComponent(cem.name));
+    if (FORM_PREFILL.date) params.push(FORM_PREFILL.date + '=' + encodeURIComponent(slot.date));
+    if (FORM_PREFILL.time) params.push(FORM_PREFILL.time + '=' + encodeURIComponent(slot.time));
+    var sep = FORM_URL.indexOf('?') === -1 ? '?' : '&';
+    return FORM_URL + sep + params.join('&');
+  }
+
+  function renderCems() {
+    $('gvh-cems').innerHTML = CEM_MEMBERS.map(function(cem, i) {
+      var slots = cem.slots.length
+        ? cem.slots.map(function(s) {
+            var href = formLink(cem, s);
+            var attrs = href
+              ? ' href="' + esc(href) + '" target="_blank" rel="noopener"'
+              : ' href="#" aria-disabled="true"';
+            return '<a class="slot-btn"' + attrs + '>' + esc(s.date) + ' · ' + esc(s.time) + '</a>';
+          }).join('')
+        : '<p class="meta">No slots open yet.</p>';
+      var photo = cem.photo
+        ? '<img src="' + esc(cem.photo) + '" alt="' + esc(cem.name) + '">'
+        : '<div class="cem-ph" aria-hidden="true"></div>';
+      return '<article class="cem">' +
+        photo +
+        '<h3>' + esc(cem.name) + '</h3>' +
+        '<div class="meta">' + esc(cem.role) + '</div>' +
+        '<p>' + esc(cem.bio) + '</p>' +
+        '<button type="button" class="btn ghost sched-toggle" data-i="' + i + '">View schedule</button>' +
+        '<div class="sched" id="sched-' + i + '">' + slots + '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  $('gvh-cems').addEventListener('click', function(e) {
+    var btn = e.target.closest('.sched-toggle');
+    if (!btn) return;
+    var open = $('sched-' + btn.getAttribute('data-i')).classList.toggle('open');
+    btn.textContent = open ? 'Hide schedule' : 'View schedule';
+  });
+
+  // Fee details: open and close per programme
+  $('gvh-opps').addEventListener('click', function(e) {
+    var btn = e.target.closest('.fee-toggle');
+    if (!btn) return;
+    var box = btn.closest('.opp').querySelector('.fees');
+    var open = box.classList.toggle('open');
+    btn.textContent = open ? 'Hide fee details' : 'Fee details';
+  });
+
+  /* ---------- EP map: zoom to Malang, zoom out, EPs fly out ---------- */
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MAP_W = 1000, MAP_H = 500;
+  var ZOOM_K = 18;          // how close the first zoom is (Java level)
+  var ZOOM_HOLD = 1400;     // ms staying on Malang
+  var ZOOM_OUT = 2400;      // ms zooming out to the world
+  var LAUNCH_AT = ZOOM_HOLD + ZOOM_OUT + 200;
+  var FLIGHT_MS = 1400;     // each EP's flight time
+  var FLIGHT_GAP = 55;      // ms between each EP leaving
+  var COUNT_MS = 2200;      // ms for the counter to reach the total
+
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function showCounterFinal() { $('gvh-ep-count').textContent = EP_TOTAL + '+'; }
+
+  function renderChips() {
+    $('gvh-map-chips').innerHTML = EP_DESTINATIONS.map(function(d) {
+      return '<span>' + esc(d.country) + ' · ' + d.count + '</span>';
+    }).join('');
+  }
+
+  function startMap(world) {
+    var d3 = window.d3, topojson = window.topojson;
+    var svg = d3.select('#gvh-map').insert('svg', ':first-child')
+      .attr('viewBox', '0 0 ' + MAP_W + ' ' + MAP_H)
+      .attr('aria-hidden', 'true');
+    var g = svg.append('g');
+
+    var projection = d3.geoNaturalEarth1().fitExtent([[6, 6], [MAP_W - 6, MAP_H - 6]], { type: 'Sphere' });
+    var path = d3.geoPath(projection);
+    var home = projection([EP_HOME.lon, EP_HOME.lat]);
+    var center = [MAP_W / 2, MAP_H / 2];
+
+    // Plain one-colour land
+    var land = topojson.feature(world, world.objects.countries);
+    g.append('path').datum(land).attr('d', path).attr('fill', '#F5A592');
+
+    var arcLayer = g.append('g');
+    var dotLayer = g.append('g');
+    var destLayer = g.append('g');
+    var flights = [];
+    var n = 0;
+
+    EP_DESTINATIONS.forEach(function(dest) {
+      var to = projection([dest.lon, dest.lat]);
+      var dist = Math.hypot(to[0] - home[0], to[1] - home[1]);
+      var destDot = destLayer.append('circle')
+        .attr('cx', to[0]).attr('cy', to[1]).attr('r', 2.5)
+        .attr('fill', '#4a1b3f').attr('opacity', 0);
+      for (var k = 0; k < dest.count; k++, n++) {
+        var bend = (k - (dest.count - 1) / 2) * 10;
+        var ctrl = [(home[0] + to[0]) / 2 + bend, (home[1] + to[1]) / 2 - dist * 0.3];
+        var d = 'M' + home[0] + ' ' + home[1] + ' Q' + ctrl[0] + ' ' + ctrl[1] + ' ' + to[0] + ' ' + to[1];
+        var arc = arcLayer.append('path').attr('d', d)
+          .attr('fill', 'none').attr('stroke', '#4a1b3f').attr('stroke-opacity', 0.35).attr('stroke-width', 1.2);
+        var len = arc.node().getTotalLength();
+        arc.attr('stroke-dasharray', len).attr('stroke-dashoffset', len);
+        var dot = dotLayer.append('circle').attr('r', 4).attr('fill', '#F85A40').attr('opacity', 0);
+        flights.push({ arc: arc, len: len, dot: dot, destDot: destDot, ctrl: ctrl, to: to, delay: n * FLIGHT_GAP, landed: false });
+      }
+    });
+
+    // Home marker, drawn last so it sits on top
+    g.append('circle').attr('cx', home[0]).attr('cy', home[1]).attr('r', 5).attr('fill', '#4a1b3f');
+
+    var label = $('gvh-map-label');
+    var countEl = $('gvh-ep-count');
+    var start = null;
+
+    // Position the map so the given point sits at the centre, at zoom k
+    function setView(k, cx, cy) {
+      g.attr('transform', 'translate(' + (center[0] - k * cx) + ',' + (center[1] - k * cy) + ') scale(' + k + ')');
+    }
+
+    function frame(ts) {
+      if (start === null) { start = ts; label.classList.add('show'); }
+      var t = ts - start;
+
+      // 1) hold on Malang, 2) zoom out to the world
+      if (t < ZOOM_HOLD) {
+        setView(ZOOM_K, home[0], home[1]);
+      } else if (t < ZOOM_HOLD + ZOOM_OUT) {
+        var e = ease((t - ZOOM_HOLD) / ZOOM_OUT);
+        setView(ZOOM_K + (1 - ZOOM_K) * e, home[0] + (center[0] - home[0]) * e, home[1] + (center[1] - home[1]) * e);
+        label.classList.remove('show');
+      } else {
+        setView(1, center[0], center[1]);
+      }
+
+      // 3) EPs fly out from Malang to their destinations
+      var allLanded = true;
+      flights.forEach(function(f) {
+        var ft = t - LAUNCH_AT - f.delay;
+        if (ft < 0) { allLanded = false; return; }
+        var p = Math.min(ft / FLIGHT_MS, 1);
+        var e2 = ease(p);
+        var x = (1 - e2) * (1 - e2) * home[0] + 2 * (1 - e2) * e2 * f.ctrl[0] + e2 * e2 * f.to[0];
+        var y = (1 - e2) * (1 - e2) * home[1] + 2 * (1 - e2) * e2 * f.ctrl[1] + e2 * e2 * f.to[1];
+        f.dot.attr('cx', x).attr('cy', y).attr('opacity', p < 1 ? 1 : 0);
+        f.arc.attr('stroke-dashoffset', f.len * (1 - e2));
+        if (p >= 1 && !f.landed) { f.landed = true; f.destDot.attr('opacity', 1); }
+        if (p < 1) allLanded = false;
+      });
+
+      // Counter climbs as EPs leave
+      var ct = t - LAUNCH_AT;
+      if (ct >= 0) {
+        var cp = Math.min(ct / COUNT_MS, 1);
+        countEl.textContent = Math.round(EP_TOTAL * cp) + '+';
+      }
+
+      if (!allLanded || ct < COUNT_MS) requestAnimationFrame(frame);
+      else showCounterFinal();
+    }
+
+    // Run once, when the map scrolls into view
+    if (reduceMotion) {
+      setView(1, center[0], center[1]);
+      flights.forEach(function(f) {
+        f.dot.attr('opacity', 0);
+        f.arc.attr('stroke-dashoffset', 0);
+        f.destDot.attr('opacity', 1);
+      });
+      showCounterFinal();
+      return;
+    }
+    if ('IntersectionObserver' in window) {
+      var io2 = new IntersectionObserver(function(entries) {
+        if (entries[0].isIntersecting) { io2.disconnect(); requestAnimationFrame(frame); }
+      }, { threshold: 0.4 });
+      io2.observe($('gvh-map'));
+    } else {
+      showCounterFinal();
+    }
+  }
+
+  function loadScript(src) {
+    return new Promise(function(resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src; s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  // D3 + world outline from the CDN. Resolves to null if anything fails.
+  function loadWorld() {
+    return loadScript('https://cdn.jsdelivr.net/npm/d3@7')
+      .then(function() { return loadScript('https://cdn.jsdelivr.net/npm/topojson-client@3'); })
+      .then(function() { return fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json'); })
+      .then(function(r) { return r.json(); })
+      .catch(function() { return null; });
+  }
+
+  // Put sheet data (or the built-in fallback for any empty section) into the page
+  function applyData(res) {
+    var progs = toProgrammes(res[0]);
+    if (progs.length) OPPORTUNITIES = progs;
+    var quotes = toTestimonials(res[1]);
+    if (quotes.length) TESTIMONIALS = quotes;
+    var cems = toCems(res[2]);
+    if (cems.length) CEM_MEMBERS = cems;
+    var dests = toDestinations(res[3]);
+    if (dests.length) EP_DESTINATIONS = dests;
+
+    EP_TOTAL = epTotal();
+    $('gvh-stat-ep').textContent = EP_TOTAL + '+';
+    buildFilters();
+    renderOpps();
+    renderQuotes();
+    renderCems();
+    renderChips();
+  }
+
+  $('gvh-count').textContent = 'Loading programmes…';
+  var dataReady = Promise.all([
+    readSheet(SHEET_URLS.programmes),
+    readSheet(SHEET_URLS.ep),
+    readSheet(SHEET_URLS.cem),
+    readSheet(SHEET_URLS.map)
+  ]).then(function(res) {
+    try { applyData(res); }
+    catch (err) { applyData([[], [], [], []]); }   // bad sheet data: show the built-in content
+  });
+  var worldReady = loadWorld();
+
+  // The map starts only when both the data and the world outline are ready
+  Promise.all([dataReady, worldReady]).then(function(v) {
+    var world = v[1];
+    if (!world) {
+      $('gvh-map-fallback').style.display = 'flex';
+      showCounterFinal();
+      return;
+    }
+    try { startMap(world); }
+    catch (err) {
+      $('gvh-map-fallback').style.display = 'flex';
+      showCounterFinal();
+    }
+  });
+})();
+</script>
