@@ -1,3 +1,11 @@
+\<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIESEC in UB · Global Volunteer</title>
+</head>
+<body>
 <!--
   AIESEC in UB — Global Volunteer Hub (Google Sheet version)
   Embed → Code → Hidden → Inline
@@ -188,6 +196,9 @@
   .gvh .map-label { border-color: var(--pink); color: #333; text-transform: lowercase; }
   .gvh .map-chips span { border-color: var(--line); }
   .gvh .map-stat .big { color: var(--pink); }
+  .gvh .js-reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  .gvh .js-reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .gvh .js-reveal { opacity: 1; transform: none; transition: none; } }
 </style>
 
 <div class="gvh" id="gvh">
@@ -657,6 +668,7 @@
     }).join('');
     $('gvh-count').textContent = results.length + ' of ' + OPPORTUNITIES.length + ' programmes';
     $('gvh-empty').style.display = results.length ? 'none' : 'block';
+    if (typeof setupReveal === 'function') setupReveal();
   }
 
   $('gvh-search').addEventListener('input', function(e) { state.search = e.target.value.trim(); renderOpps(); });
@@ -928,6 +940,27 @@
     renderQuotes();
     renderCems();
     renderChips();
+    setupReveal();
+  }
+
+  // Scroll animation: each block fades and rises as it enters the screen
+  var revealIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries) {
+    entries.forEach(function(en) {
+      if (en.isIntersecting) { en.target.classList.add('in'); revealIO.unobserve(en.target); }
+    });
+  }, { threshold: 0.12 }) : null;
+  var REVEAL = ['.hero-text', '.hero-img', '.cols-3 .card', '.stat-band', '.section-h', '.step', '.support li',
+                '.closing', '.cta', '.map-stat', '.map-wrap', '.quote', '.cem', '.opp', '.explore-more', '.intro', 'h2', '.filters', '.sort-row', '.count'];
+  function setupReveal() {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    REVEAL.forEach(function(sel) {
+      document.querySelectorAll('#gvh ' + sel).forEach(function(el, i) {
+        if (el.classList.contains('js-reveal')) return;
+        el.classList.add('js-reveal');
+        el.style.transitionDelay = (i % 4) * 90 + 'ms';
+        if (!revealIO || reduce) el.classList.add('in'); else revealIO.observe(el);
+      });
+    });
   }
 
   $('gvh-count').textContent = 'Loading programmes…';
@@ -958,3 +991,5 @@
   });
 })();
 </script>
+</body>
+</html>
