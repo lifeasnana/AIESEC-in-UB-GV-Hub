@@ -11,6 +11,7 @@
   .gvh { --pink: #F85A40; --pink-soft: #FDE3DB; --plum: #333333; --cream: #FFFFFF; --line: #F6C3B5; color: var(--plum); line-height: 1.55; max-width: 1100px; margin: 0 auto; font-family: inherit; }
   .gvh * { box-sizing: border-box; }
   .gvh a { color: var(--plum); }
+  .gvh img { max-width: 100%; height: auto; }
 
   /* Top nav (page switcher) */
   .gvh-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; position: sticky; top: 0; z-index: 9990; background: var(--cream); padding: 12px; border-radius: 0 0 14px 14px; box-shadow: 0 2px 10px rgba(74,27,63,.12); margin-bottom: 24px; }
@@ -126,6 +127,15 @@
   @media (max-width: 520px) {
     .gvh .steps, .gvh .filters, .gvh .sort-row, .gvh .cem-grid { grid-template-columns: 1fr; }
     .gvh-page { padding: 24px 18px; }
+    .gvh h1, .gvh .hero h1 { font-size: 26px; }
+    .gvh h2 { font-size: 22px; padding: 12px 16px; }
+    .gvh .cta-hero strong { font-size: 22px; }
+    .gvh .cta { padding: 14px; }
+    .gvh .hero-img img { height: 200px; object-fit: cover; }
+    .gvh .map-stat .big { font-size: 36px; }
+    .gvh-nav { gap: 6px; padding: 10px 8px; }
+    .gvh-nav a { font-size: 12px; padding: 6px 10px; }
+    .gvh .hero-btns .btn { flex: 1 1 auto; text-align: center; }
   }
 </style>
 
@@ -345,7 +355,6 @@
     </div>
     <p class="intro">Let’s take the next step together! Choose a schedule that works best for you and tell us a little about yourself through the Google Form. We look forward to meeting you 💙</p>
     <div class="cem-grid" id="gvh-cems"></div>
-    <p class="note">Pick a schedule, tell us more about you, and upload your CV so our team can know you better before the induction.</p>
   </section>
 
 </div>
